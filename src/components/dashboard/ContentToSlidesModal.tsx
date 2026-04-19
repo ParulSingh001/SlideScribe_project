@@ -74,8 +74,17 @@ function ContentToSlidesModal({ updatePresentations }: Props) {
         throw new Error(genResponse.statusText);
       }
 
-      // We receive a PDF Blob directly
-      const pdfBlob = await genResponse.blob();
+      // We receive a JSON containing base64 PDF and slides array
+      const genData = await genResponse.json();
+      
+      const byteCharacters = atob(genData.pdfBase64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const pdfBlob = new Blob([byteArray], { type: "application/pdf" });
+
       const generatedFile = new File([pdfBlob], `${formdata.title}.pdf`, { type: "application/pdf" });
 
       toast.loading("Uploading generated presentation...", { id: "generateSlides" });
@@ -85,6 +94,7 @@ function ContentToSlidesModal({ updatePresentations }: Props) {
       uploadFormData.append("title", formdata.title);
       uploadFormData.append("file", generatedFile);
       uploadFormData.append("name", formdata.title);
+      uploadFormData.append("slides", JSON.stringify(genData.slides));
 
       const uploadResponse = await fetch("/api/file/upload", {
         method: "POST",

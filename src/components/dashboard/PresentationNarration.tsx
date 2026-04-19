@@ -6,6 +6,7 @@ import { Presentation } from "@prisma/client";
 import GenerateNarration from "./Narration/GenerateNarration";
 import { validTypes } from "@/app/types/fileTypes";
 import PPTViewer from "./viewers/PPTViewer";
+import RevealPresentation from "./RevealPresentation";
 
 type Props = {
   presentation: Presentation | null;
@@ -46,14 +47,15 @@ function PresentationNarration({ presentation }: Props) {
   };
 
   return (
-    <div className="w-full flex justify-center items-center gap-2 my-4" ref={containerRef}>
+    <div className="w-full flex justify-center items-stretch gap-2 my-4" ref={containerRef}>
       {/* Left Column */}
       <div
         style={{ width: `${columnWidths[0]}px`, minWidth: `${MIN_WIDTH}px` }}
-        className="bg-secondary dark:bg-secondary border-border border p-4 shadow-md rounded-lg flex-grow flex-shrink min-w-max"
+        className="bg-secondary dark:bg-secondary border-border border p-4 shadow-md rounded-lg flex-grow flex-shrink overflow-hidden h-[600px] overflow-y-auto"
       >
-        {/* <PdfViewer/> */}
-        {presentation?.type === validTypes[0] ? (
+        {(presentation as any)?.slides ? (
+          <RevealPresentation slides={(presentation as any).slides} />
+        ) : presentation?.type === validTypes[0] ? (
           <PdfViewer url={presentation ? presentation.thumbnail?presentation.thumbnail:presentation.link : ""} width={columnWidths[0]}/>
         ) : (
           <PPTViewer url={presentation ? presentation.link : ""} />

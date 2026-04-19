@@ -135,13 +135,11 @@ export async function POST(req: NextRequest) {
 
     const pdfBytes = await pdfDoc.save();
 
-    // Return the PDF buffer to the client as application/pdf
-    return new NextResponse(Buffer.from(pdfBytes), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/pdf",
-      },
-    });
+    // Return both the PDF as base64 and the generated slides JSON
+    return NextResponse.json({
+      pdfBase64: Buffer.from(pdfBytes).toString("base64"),
+      slides: slides
+    }, { status: 200 });
   } catch (error) {
     console.error("Error generating presentation:", error);
     return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });

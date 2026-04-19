@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
     const file = data.get("file") as File | null;
     const title = data.get("title") as string;
     const name = data.get("name") as string+ "-" + String(Date.now());
+    const slidesStr = data.get("slides") as string | null;
     
     if (!file || !title) {
       return NextResponse.json(
@@ -77,6 +78,7 @@ export async function POST(req: NextRequest) {
           title: title,
           type: file.type,
           name:name,
+          slides: slidesStr ? JSON.parse(slidesStr) : undefined,
           user: {
             connect: {
               id: currentUser.id,

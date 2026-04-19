@@ -27,6 +27,7 @@ model Presentation {
   title               String   @unique
   type                String
   name                String
+  slides              Json?
   thumbnail           String?
   thumbnail_public_id String?
   public_id           String

@@ -1,8 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MinusSquare, PlusSquareIcon } from "lucide-react";
-import { useState, useRef } from "react";
+import { MinusSquare, PlusSquareIcon, Presentation, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { pdfjs, Document, Page } from "react-pdf";
 // import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 // import "react-pdf/dist/esm/Page/TextLayer.css";
@@ -25,8 +25,24 @@ export default function PdfViewer({ url }: Props) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [zoom, setZoom] = useState<number>(1);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isFullscreen) return;
+      if (e.key === "ArrowRight") {
+        setCurrentPage((prev) => Math.min(prev + 1, numPages));
+      } else if (e.key === "ArrowLeft") {
+        setCurrentPage((prev) => Math.max(prev - 1, 1));
+      } else if (e.key === "Escape") {
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isFullscreen, numPages]);
 
   const scrollToPage = (page: number) => {
     if (pageRefs.current[page - 1] && containerRef.current) {
@@ -87,6 +103,11 @@ export default function PdfViewer({ url }: Props) {
   };
   return (
     <>
+      <div className="w-full flex justify-end mb-2">
+        <Button onClick={() => setIsFullscreen(true)} variant="default">
+          <Presentation className="mr-2 h-4 w-4" /> Present
+        </Button>
+      </div>
       <div className="relative group flex-col items-center ">
         <div
           ref={containerRef}
@@ -180,6 +201,33 @@ export default function PdfViewer({ url }: Props) {
           </Button>
         </div>
       </div>
+
+      {isFullscreen && (
+        <div className="fixed inset-0 z-[100] bg-black/95 flex flex-col justify-center items-center">
+          <div className="absolute top-6 right-6 z-[110]">
+            <Button variant="secondary" onClick={() => setIsFullscreen(false)}>
+              <X className="mr-2 h-4 w-4" /> Exit
+            </Button>
+          </div>
+          <div className="flex-1 w-full h-full flex items-center justify-center p-8 overflow-hidden">
+            <Document file={url} loading={<DocumentLoader />}>
+              <Card className="rounded-xl overflow-hidden bg-white shadow-2xl border-none">
+                <Page
+                  pageNumber={currentPage}
+                  width={800}
+                  renderAnnotationLayer={false}
+                  renderTextLayer={false}
+                  className={"flex justify-center object-contain max-h-[80vh]"}
+                  canvasBackground="white"
+                />
+              </Card>
+            </Document>
+          </div>
+          <div className="absolute bottom-8 w-full flex justify-center text-white/50 text-xl font-medium tracking-wide">
+            Slide {currentPage} of {numPages}
+          </div>
+        </div>
+      )}
     </>
   );
 }

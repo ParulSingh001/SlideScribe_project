@@ -97,15 +97,24 @@ export async function POST(req: NextRequest) {
       const page = pdfDoc.addPage([800, 600]);
       const { width, height } = page.getSize();
 
-      page.drawText(sanitizeForPDF(slide.title), {
-        x: 50,
-        y: height - 80,
-        size: 36,
-        font: boldFont,
-        color: rgb(0, 0, 0),
-      });
+      const sanitizedTitle = sanitizeForPDF(slide.title);
+      // Wrap the title with a slightly smaller font size (30 instead of 36)
+      const titleLines = wrapText(sanitizedTitle, boldFont, 30, width - 100);
+      let titleY = height - 80;
+      
+      for (let i = 0; i < titleLines.length; i++) {
+        page.drawText(titleLines[i], {
+          x: 50,
+          y: titleY,
+          size: 30,
+          font: boldFont,
+          color: rgb(0, 0, 0),
+        });
+        titleY -= 40;
+      }
 
-      let yCursor = height - 140;
+      // Start bullet points dynamically below the title
+      let yCursor = titleY - 20;
       for (let point of slide.bulletPoints) {
         if (yCursor < 50) break; // Avoid overflow
         const sanitizedPoint = sanitizeForPDF(point);

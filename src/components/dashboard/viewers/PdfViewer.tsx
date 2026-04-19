@@ -101,7 +101,7 @@ export default function PdfViewer({ url }: Props) {
           >
             {Array.from(new Array(numPages), (_el, index) => (
               <Card
-                className="my-2 rounded-lg overflow-hidden bg-card"
+                className="my-4 relative rounded-xl overflow-hidden bg-white shadow-md border-gray-200"
                 key={`page_${index + 1}`}
                 ref={(el: HTMLDivElement | null) => {
                   pageRefs.current[index] = el;
@@ -115,8 +115,11 @@ export default function PdfViewer({ url }: Props) {
                   renderAnnotationLayer={false}
                   renderTextLayer={false}
                   className={"flex justify-center "}
-                  canvasBackground="transparent"
+                  canvasBackground="white"
                 />
+                <div className="absolute bottom-4 right-4 text-sm font-medium text-gray-500 select-none">
+                  {index + 1}
+                </div>
               </Card>
             ))}
           </Document>

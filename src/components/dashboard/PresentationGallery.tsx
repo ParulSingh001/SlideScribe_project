@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 
 import PresentationList from "./PresentationList";
 import FileUploadButton from "./FileUploadModal";
+import ContentToSlidesModal from "./ContentToSlidesModal";
 import SearchInput from "./SearchInput";
 import { useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -23,8 +24,12 @@ function PresentationGallery() {
         {/* Search Input */}
         <SearchInput />
 
-        {/* Sort By Select and File Upload */}
+        {/* Action Buttons */}
         <div className="relative w-full sm:w-auto flex gap-4 items-center justify-center mx-auto">
+          {/* Generate from Content Button */}
+          <div className="w-auto">
+            <ContentToSlidesModal updatePresentations={reFetchNewData} />
+          </div>
           {/* File Upload Button */}
           <div className="w-auto">
             <FileUploadButton updatePresentations={reFetchNewData} />

@@ -7,7 +7,7 @@ import {
   ScrollText,
   X,
 } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 type Props = {
@@ -18,6 +18,97 @@ type Props = {
   changeTab: React.Dispatch<React.SetStateAction<string>>;
   isGenerating:boolean;
 };
+
+function ReadAloudButton({ text }: { text: string }) {
+  const [speaking, setSpeaking] = useState(false);
+
+  const cleanMarkdown = (raw: string) =>
+    raw
+      .replace(/#{1,6}\s*/g, "")   // headings
+      .replace(/\*\*(.*?)\*\*/g, "$1") // bold
+      .replace(/\*(.*?)\*/g, "$1")     // italic
+      .replace(/__(.*?)__/g, "$1")     // bold underscore
+      .replace(/_(.*?)_/g, "$1")       // italic underscore
+      .replace(/`{1,3}[^`]*`{1,3}/g, "") // inline/block code
+      .replace(/~~(.*?)~~/g, "$1")    // strikethrough
+      .replace(/^\s*[-*+]\s+/gm, "")  // unordered list bullets
+      .replace(/^\s*\d+\.\s+/gm, "")  // ordered list numbers
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // links -> label only
+      .replace(/\n{2,}/g, ". ")       // paragraph breaks to pause
+      .replace(/\n/g, " ")
+      .trim();
+
+  const handleClick = () => {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+
+    const cleaned = cleanMarkdown(text);
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    utterance.rate = 0.9;
+    utterance.pitch = 1.0;
+
+    // Detect language from the dominant Unicode script in the text
+    const detectLangPrefix = (s: string): string => {
+      const counts: Record<string, number> = {};
+      for (const ch of s) {
+        const cp = ch.codePointAt(0) ?? 0;
+        let script = "en";
+        if (cp >= 0x0900 && cp <= 0x097F) script = "hi";       // Devanagari (Hindi)
+        else if (cp >= 0x0600 && cp <= 0x06FF) script = "ar";  // Arabic
+        else if (cp >= 0x4E00 && cp <= 0x9FFF) script = "zh";  // CJK Chinese
+        else if (cp >= 0x3040 && cp <= 0x30FF) script = "ja";  // Hiragana/Katakana
+        else if (cp >= 0xAC00 && cp <= 0xD7AF) script = "ko";  // Hangul Korean
+        else if (cp >= 0x0400 && cp <= 0x04FF) script = "ru";  // Cyrillic
+        else if (cp >= 0x0370 && cp <= 0x03FF) script = "el";  // Greek
+        else if (cp >= 0x0E00 && cp <= 0x0E7F) script = "th";  // Thai
+        else if (cp >= 0x0A80 && cp <= 0x0AFF) script = "gu";  // Gujarati
+        else if (cp >= 0x0B80 && cp <= 0x0BFF) script = "ta";  // Tamil
+        counts[script] = (counts[script] ?? 0) + 1;
+      }
+      // Return the script with most character hits; if "en" dominates, keep it
+      return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "en";
+    };
+
+    const langPrefix = detectLangPrefix(cleaned);
+    const voices = window.speechSynthesis.getVoices();
+
+    // Pick the best voice: first a Google voice in detected lang, then any matching lang
+    const picked =
+      voices.find((v) => v.name.toLowerCase().includes("google") && v.lang.startsWith(langPrefix)) ??
+      voices.find((v) => v.lang.startsWith(langPrefix)) ??
+      voices.find((v) => v.lang.startsWith("en")) ?? // ultimate fallback
+      null;
+
+    if (picked) utterance.voice = picked;
+
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(utterance);
+    setSpeaking(true);
+  };
+
+  return (
+    <button
+      onClick={handleClick}
+      className="mt-2 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-border bg-secondary hover:bg-secondary/80 transition-colors text-muted-foreground"
+    >
+      {speaking ? (
+        <>
+          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+          Stop
+        </>
+      ) : (
+        <>
+          <span>🔊</span>
+          Read Aloud
+        </>
+      )}
+    </button>
+  );
+}
 
 function Narrations({
   slideNarrations,
@@ -41,9 +132,10 @@ function Narrations({
               {slideNarrations.map((narration, index) => {
                 const parsedText = narration.replace("<br>","\n");
                 return( 
-                  <Card key={index} className="dark:bg-secondary shadow-sm p-2 ">
+                  <Card key={index} className="dark:bg-secondary shadow-sm p-2">
                     <CardContent className="max-w-none prose prose-headings:text-card-foreground text-card-foreground">
                       <Markdown rehypePlugins={[rehypeRaw]} className={"text-card-foreground"}>{parsedText}</Markdown>
+                      <ReadAloudButton text={narration} />
                     </CardContent>
                   </Card>)
               })}

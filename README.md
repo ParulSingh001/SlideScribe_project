@@ -81,47 +81,48 @@ An intelligent presentation companion that transforms your PowerPoint and PDF pr
 
 ## 🎯 How It Works
 
-1. **Upload**: Upload your PowerPoint (.ppt/.pptx) or PDF presentation  
-2. **Process**: Our AI analyzes each slide's content, images, and structure  
-3. **Generate**: Receive a comprehensive narration script tailored to your presentation  
-4. **Enhance**: (Coming soon) Convert to speech, practice with AI, and get improvement tips  
+1. **Upload or Generate**: Upload your PowerPoint/PDF or **generate slides from raw text/PDFs** using AI.
+2. **AI Analysis**: Our AI analyzes each slide's content and structure to understand the context.
+3. **Script Generation**: Receive a comprehensive narration script tailored to your presentation's goals.
+4. **Interactive View & Speech**: Present your slides in an interactive viewer and use **Text-to-Speech** to read narrations aloud.
 
 ---
 
 ## 🌟 Key Benefits
 
-- **Time-Saving**: Generate professional scripts in minutes, not hours  
-- **Consistency**: Maintain consistent tone and flow throughout your presentation  
-- **Accessibility**: Make presentations more accessible with audio narration  
-- **Skill Development**: Improve presentation skills with AI-powered coaching  
-- **Performance Optimized**: Lightning-fast loading with superior user experience  
+- **Time-Saving**: Generate professional scripts and slide decks in minutes.
+- **Natural Narration**: Get high-quality, context-aware scripts for every slide.
+- **Multi-language Support**: Experience your narration in multiple languages (Hindi, English, Arabic, etc.).
+- **Interactive Presenting**: Use the custom fullscreen viewer for a professional delivery.
+- **Accessibility**: Make presentations more inclusive with built-in audio narration.
 
 ---
 
 ## 📊 Performance Metrics
 
-- **Processing Speed**: 100+ slides per hour  
-- **Lighthouse Score**: 99/100 performance rating  
-- **Uptime**: 99.9% availability  
-- **User Satisfaction**: [Add your metrics]  
+- **Processing Speed**: 100+ slides per hour
+- **AI Model**: Google Gemini 2.0 Flash Lite for lightning-fast responses
+- **Lighthouse Score**: 99/100 performance rating
+- **Uptime**: 99.9% availability
 
 ---
 
 ## 🚀 Features
 
 ### ✅ Current Features
-- **AI-Powered Script Generation**: Generate detailed, professional narration scripts from PowerPoint (.ppt/.pptx) and PDF presentations
-- **High-Performance Processing**: Process 100+ slides per hour using Google's Gemini 1.5 model
-- **Optimized User Experience**: Lazy loading implementation with 99/100 Lighthouse performance score
-- **Cloud Storage Integration**: Seamless file upload and management with Cloudinary
-- **Responsive Design**: Mobile-first approach with TailwindCSS styling
+- **AI-Powered Script Generation**: Generate detailed narration scripts from PowerPoint (.ppt/.pptx) and PDF presentations.
+- **Generate Slides from Content**: Turn raw text or existing PDF documents into fully structured slide presentations (PDF).
+- **Text-to-Speech (TTS)**: Multi-language audio narration using the Web Speech API with smart language detection.
+- **Interactive Presentation Viewer**: A custom Reveal.js-style viewer with fullscreen mode, keyboard navigation, and slide indicators.
+- **High-Performance Processing**: Leverages Google's latest Gemini models for rapid analysis.
+- **Cloud Storage Integration**: Seamless file management with Cloudinary and MongoDB.
+- **Responsive & Modern UI**: Sleek dark/light mode dashboard built with TailwindCSS and Framer Motion.
 
 ### 🔄 Coming Soon
-- **Text-to-Speech Narration**: Convert generated scripts to high-quality audio with presentation timing guidance
-- **Presentation Summarizer**: Get concise summaries of your presentations for quick reviews
-- **AI Presentation Coach**: Receive personalized tips and suggestions to improve your presentation skills
-- **Practice Mode**: Interactive practice sessions with AI feedback on your delivery
-- **Voice Analysis**: Real-time feedback on pace, tone, and clarity during practice sessions
+- **Presentation Summarizer**: Get concise summaries of your presentations for quick reviews.
+- **AI Presentation Coach**: Receive personalized tips to improve your delivery.
+- **Practice Mode**: Real-time feedback on your pace and clarity during practice sessions.
+- **Voice Analysis**: Enhanced metrics on your physiological speaking patterns.
 
 
 ## 🤝 Contributing

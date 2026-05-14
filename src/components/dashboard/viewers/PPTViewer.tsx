@@ -2,9 +2,11 @@
 import React, { useMemo } from "react";
 type Props = {
   url: string;
+  currentSlide?: number;
+  setCurrentSlide?: React.Dispatch<React.SetStateAction<number>>;
 };
 
-function PPTViewer({ url }: Props) {
+function PPTViewer({ url, currentSlide, setCurrentSlide }: Props) {
   const encodedUrl = useMemo(() => encodeURIComponent(url),[url]);
   return (
     <div className="w-full h-[550px]">

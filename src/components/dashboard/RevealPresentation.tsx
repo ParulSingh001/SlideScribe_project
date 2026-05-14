@@ -8,12 +8,20 @@ export type SlideData = {
 
 type Props = {
   slides: SlideData[];
+  currentSlide?: number;
+  setCurrentSlide?: React.Dispatch<React.SetStateAction<number>>;
 };
 
-export default function RevealPresentation({ slides }: Props) {
+export default function RevealPresentation({ slides, currentSlide, setCurrentSlide }: Props) {
   const [current, setCurrent] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (setCurrentSlide) {
+      setCurrentSlide(current);
+    }
+  }, [current, setCurrentSlide]);
 
   const total = slides?.length ?? 0;
 

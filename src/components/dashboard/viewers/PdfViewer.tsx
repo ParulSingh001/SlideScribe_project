@@ -19,15 +19,23 @@ const maxWidth = 800;
 type Props = {
   url: string;
   width: number;
+  currentSlide?: number;
+  setCurrentSlide?: React.Dispatch<React.SetStateAction<number>>;
 };
 
-export default function PdfViewer({ url }: Props) {
+export default function PdfViewer({ url, width, currentSlide, setCurrentSlide }: Props) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [zoom, setZoom] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (setCurrentSlide) {
+      setCurrentSlide(currentPage - 1);
+    }
+  }, [currentPage, setCurrentSlide]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

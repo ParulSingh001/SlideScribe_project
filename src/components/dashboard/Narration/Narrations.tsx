@@ -17,6 +17,7 @@ type Props = {
   retry: () => void;
   changeTab: React.Dispatch<React.SetStateAction<string>>;
   isGenerating:boolean;
+  currentSlide?: number;
 };
 
 function ReadAloudButton({ text }: { text: string }) {
@@ -117,6 +118,7 @@ function Narrations({
   setError,
   changeTab,
   isGenerating,
+  currentSlide,
 }: Props) {
   const onRetry = () => {
     retry();
@@ -129,16 +131,16 @@ function Narrations({
         {(slideNarrations.length > 0 || isGenerating)? (
           <div className="h-full overflow-y-auto">
             <div className="space-y-4">
-              {slideNarrations.map((narration, index) => {
-                const parsedText = narration.replace("<br>","\n");
-                return( 
-                  <Card key={index} className="dark:bg-secondary shadow-sm p-2">
-                    <CardContent className="max-w-none prose prose-headings:text-card-foreground text-card-foreground">
-                      <Markdown rehypePlugins={[rehypeRaw]} className={"text-card-foreground"}>{parsedText}</Markdown>
-                      <ReadAloudButton text={narration} />
-                    </CardContent>
-                  </Card>)
-              })}
+              {slideNarrations[currentSlide || 0] && (
+                <Card className="dark:bg-secondary shadow-sm p-2">
+                  <CardContent className="max-w-none prose prose-headings:text-card-foreground text-card-foreground">
+                    <Markdown rehypePlugins={[rehypeRaw]} className={"text-card-foreground"}>
+                      {slideNarrations[currentSlide || 0].replace("<br>", "\n")}
+                    </Markdown>
+                    <ReadAloudButton text={slideNarrations[currentSlide || 0]} />
+                  </CardContent>
+                </Card>
+              )}
             </div>
             {isGenerating && <div className="h-full p-6 flex items-center justify-center">
               <LoaderCircleIcon className="animate-spin"/>

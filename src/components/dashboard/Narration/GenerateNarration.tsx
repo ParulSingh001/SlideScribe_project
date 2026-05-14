@@ -8,9 +8,10 @@ import toast from "react-hot-toast";
 
 type Props = {
   presentation: Presentation;
+  currentSlide?: number;
 };
 
-const GenerateNarration = ({ presentation }: Props) => {
+const GenerateNarration = ({ presentation, currentSlide }: Props) => {
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [isGenerationComplete, setIsGenerationComplete] =
     useState<boolean>(false);
@@ -139,6 +140,7 @@ const GenerateNarration = ({ presentation }: Props) => {
               error={error}
               changeTab={setTab}
               isGenerating={isGenerating}
+              currentSlide={currentSlide}
             />
           </TabsContent>
         </Tabs>

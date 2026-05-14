@@ -15,6 +15,7 @@ type Props = {
 function PresentationNarration({ presentation }: Props) {
   const MIN_WIDTH = 350;
   const [columnWidths, setColumnWidths] = useState<Array<number>>([500, 500]);
+  const [currentSlide, setCurrentSlide] = useState<number>(0);
   const isResizing = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -54,11 +55,11 @@ function PresentationNarration({ presentation }: Props) {
         className="bg-secondary dark:bg-secondary border-border border p-4 shadow-md rounded-lg flex-grow flex-shrink overflow-hidden h-[600px] overflow-y-auto"
       >
         {(presentation as any)?.slides ? (
-          <RevealPresentation slides={(presentation as any).slides} />
+          <RevealPresentation slides={(presentation as any).slides} currentSlide={currentSlide} setCurrentSlide={setCurrentSlide} />
         ) : presentation?.type === validTypes[0] ? (
-          <PdfViewer url={presentation ? presentation.thumbnail?presentation.thumbnail:presentation.link : ""} width={columnWidths[0]}/>
+          <PdfViewer url={presentation ? presentation.thumbnail?presentation.thumbnail:presentation.link : ""} width={columnWidths[0]} currentSlide={currentSlide} setCurrentSlide={setCurrentSlide} />
         ) : (
-          <PPTViewer url={presentation ? presentation.link : ""} />
+          <PPTViewer url={presentation ? presentation.link : ""} currentSlide={currentSlide} setCurrentSlide={setCurrentSlide} />
         )}
       </div>
 
@@ -74,7 +75,7 @@ function PresentationNarration({ presentation }: Props) {
         className="border-border border bg-secondary shadow-md dark:bg-card p-4 rounded-lg flex-grow flex-shrink "
       >
         {
-          presentation && <GenerateNarration presentation={presentation} />
+          presentation && <GenerateNarration presentation={presentation} currentSlide={currentSlide} />
         }
       </div>
     </div>
